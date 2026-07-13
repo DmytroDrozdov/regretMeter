@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚨 MAXIMUM REGRET METER 🚨</title>
+  <style>
+    body {
+      background: radial-gradient(circle, #ff007f 10%, #7b00ff 90%);
+      font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+      text-align: center;
+      padding: 50px 20px;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "🚋  💥  📉  😭  🦖  🔮";
+      position: absolute;
+      font-size: 3rem;
+      opacity: 0.15;
+      word-spacing: 50px;
+      width: 100%;
+      top: 20px;
+      pointer-events: none;
+    }
+
+    .container {
+      background: #39ff14; /* Neon Slime Green */
+      padding: 40px;
+      border-radius: 80px 15px 100px 40px; 
+      box-shadow: -15px 15px 0px #00ffff, 15px -15px 0px #ff007f;
+      max-width: 500px;
+      width: 100%;
+      border: 8px groove #ff007f;
+      transform: rotate(2deg);
+      animation: gentle-wobble 3s ease-in-out infinite alternate;
+    }
+
+    h1 {
+      color: #ff007f;
+      font-size: 2.8rem;
+      margin-top: 0;
+      text-shadow: 4px 4px #00ffff;
+      transform: scale(1.1) rotate(-4deg);
+    }
+
+    p.subtitle {
+      color: #000;
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 25px;
+      background: #fff;
+      padding: 10px;
+      border: 3px dashed #000;
+      transform: rotate(1deg);
+    }
+
+    .input-wrapper {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    input {
+      font-size: 3rem;
+      padding: 15px;
+      width: 260px;
+      text-align: center;
+      border: 6px outset #ff007f;
+      border-radius: 50px;
+      background-color: #00ffff;
+      color: #000;
+      margin-bottom: 20px;
+      font-family: inherit;
+      font-weight: bold;
+      letter-spacing: 4px;
+      transition: transform 0.1s ease;
+    }
+
+    /* Silly but functional focus state (no more infinite shaking!) */
+    input:focus {
+      outline: none;
+      border-style: inset;
+      background-color: #fff;
+      transform: scale(1.05) rotate(-1deg);
+      box-shadow: 0 0 20px #ffff00;
+    }
+
+    button {
+      font-size: 1.8rem;
+      padding: 20px 40px;
+      background-color: #ffff00; /* Blinding Yellow */
+      color: #000;
+      border: 5px solid #000;
+      border-radius: 0px; 
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: bold;
+      box-shadow: 8px 8px 0px #000;
+      text-transform: uppercase;
+      transition: transform 0.1s ease;
+    }
+
+    button:hover {
+      background-color: #ff007f;
+      color: white;
+      transform: scale(1.1) rotate(-2deg);
+    }
+
+    button:active {
+      transform: translate(8px, 8px);
+      box-shadow: 0px 0px 0px #000;
+    }
+
+    #result-box {
+      margin-top: 30px;
+      font-size: 1.4rem;
+      font-weight: bold;
+      padding: 25px;
+      border-radius: 30px;
+      display: none;
+      border: 5px dashed #000;
+      transform: rotate(-2deg);
+    }
+
+    .error { 
+      background: #ff3333; 
+      color: white; 
+      animation: aggressive-shake 0.2s infinite; /* Shaking is safe here! */
+    }
+    .success { 
+      background: #ffff00; 
+      color: #ff007f; 
+      border-color: #ff007f !important;
+      font-size: 2rem !important;
+      animation: ultra-bounce 0.4s infinite alternate;
+    }
+    .info { 
+      background: #ffffff; 
+      color: #000; 
+      box-shadow: 10px 10px 0px #ff007f;
+    }
+
+    /* Animations */
+    @keyframes gentle-wobble {
+      0% { transform: rotate(1.5deg) scale(1); }
+      100% { transform: rotate(-1.5deg) scale(0.99); }
+    }
+
+    @keyframes aggressive-shake {
+      0% { transform: translate(2px, 1px) rotate(0deg); }
+      10% { transform: translate(-1px, -2px) rotate(-1deg); }
+      20% { transform: translate(-3px, 0px) rotate(1deg); }
+      30% { transform: translate(0px, 2px) rotate(0deg); }
+      40% { transform: translate(1px, -1px) rotate(1deg); }
+      50% { transform: translate(-1px, 2px) rotate(-1deg); }
+      60% { transform: translate(-3px, 1px) rotate(0deg); }
+      70% { transform: translate(2px, 1px) rotate(-1deg); }
+      80% { transform: translate(-1.5px, -1px) rotate(1deg); }
+      90% { transform: translate(2px, 2px) rotate(0deg); }
+      100% { transform: translate(1px, -2px) rotate(-1deg); }
+    }
+
+    @keyframes ultra-bounce {
+      0% { transform: scale(0.95) rotate(-3deg); }
+      100% { transform: scale(1.05) rotate(3deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>💥 MAXIMUM REGRET METER 📉</h1>
+    <p class="subtitle">Witness the exact numerical distance of your cosmic misfortune!</p>
+    
+    <div class="input-wrapper">👇 Feed the Beast Your 6 Digits 👇</div>
+    <input type="text" id="ticket-input" maxlength="6" placeholder="YrUgay" autocomplete="off" />
+    <br>
+    
+    <button onclick="calculateRegret()">Calculate My Despair! 🔮</button>
+
+    <div id="result-box"></div>
+  </div>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<script>
+  // Initialize Telegram Web App
+  const tg = window.Telegram.WebApp;
+  tg.ready(); // Tells Telegram the app is ready
+  tg.expand(); // Forces the app to open in full-screen mode inside Telegram
+
+  const inputElement = document.getElementById("ticket-input");
+  const resultBox = document.getElementById("result-box");
+
+  function splitTicket(input) {
+    let ticketsStr = input.toString().padStart(6, '0');
+    return [Number(ticketsStr.slice(0, 3)), Number(ticketsStr.slice(3, 6))];
+  }
+
+  function calcSum(input) {
+    let n = 0;
+    for (const digit of input.toString()) {
+      n += +digit;
+    }
+    return n;
+  }
+
+  function calculateRegret() {
+    const userInput = inputElement.value.trim();
+
+    resultBox.style.display = "block";
+    resultBox.className = ""; 
+
+    // Validation using native Telegram Alert
+    if (userInput.length !== 6 || isNaN(userInput) || userInput.includes('.')) {
+      resultBox.classList.add("error");
+      resultBox.innerHTML = "❌ BRAIN ERROR! ❌";
+      
+      // Fun native Telegram popup!
+      tg.showAlert("That's not 6 normal numbers! Stop trying to break my machine!");
+      return;
+    }
+
+    const ticket = Number(userInput);
+    let luckyTicketBefore = ticket;
+    let luckyTicketAfter = ticket;
+
+    while (calcSum(splitTicket(luckyTicketAfter)[0]) !== calcSum(splitTicket(luckyTicketAfter)[1])) {
+      luckyTicketAfter++;
+    }
+    
+    while (calcSum(splitTicket(luckyTicketBefore)[0]) !== calcSum(splitTicket(luckyTicketBefore)[1])) {
+      luckyTicketBefore--;
+    }
+
+    const distanceBefore = ticket - luckyTicketBefore;
+    const distanceAfter = luckyTicketAfter - ticket;
+
+    if (distanceBefore === 0 && distanceAfter === 0) {
+      resultBox.classList.add("success");
+      resultBox.innerHTML = `👽 UNIVERSE GLITCH! 👽<br><br>Your ticket is already lucky! Stop flexing on the mortals!`;
+    } else if (distanceBefore < distanceAfter) {
+      resultBox.classList.add("info");
+      resultBox.innerHTML = `
+        😭 MAXIMUM FOMO! 😭<br><br>
+        You missed destiny by <strong>${distanceBefore}</strong> tickets!<br><br>
+        The stranger before you got: <br>🛸 <strong>${luckyTicketBefore.toString().padStart(6, '0')}</strong> 🛸
+      `;
+    } else if (distanceBefore > distanceAfter) {
+      resultBox.classList.add("info");
+      resultBox.innerHTML = `
+        💀 ALMOST LEGENDARY! 💀<br><br>
+        Luck was just <strong>${distanceAfter}</strong> prints away!<br><br>
+        The universe wanted you to have: <br>🚀 <strong>${luckyTicketAfter.toString().padStart(6, '0')}</strong> 🚀
+      `;
+    } else {
+      resultBox.classList.add("info");
+      resultBox.innerHTML = `
+        🛸 PERFECTLY BALANCED SADNESS! 🛸<br><br>
+        Stuck exactly <strong>${distanceAfter}</strong> tickets away from glory in BOTH directions!
+      `;
+    }
+  }
+
+  inputElement.addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+      calculateRegret();
+    }
+  });
+</script>
+
+</body>
+</html>
